@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerConnect – Job &amp; Internship Portal</title>
+  <meta name="description" content="Connect with top internships and entry-level jobs. Built for students, recruiters, and placement teams." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <main class="main-content">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">Verified Internships &amp; Graduate Roles</span>
+          <h1>Launch your career with <span>CareerConnect</span></h1>
+          <p class="hero-lead">
+            Discover curated jobs and internships from innovative companies, upload your resume securely, and track every application in real time.
+          </p>
+
+          <form class="hero-search" id="hero-search-form">
+            <input type="text" id="hero-q" placeholder="Job title, skill, or company..." aria-label="Search jobs" />
+            <input type="text" id="hero-location" class="divider-input" placeholder="Location or Remote" aria-label="Location" />
+            <button type="submit" class="btn btn-primary">Search Jobs</button>
+          </form>
+
+          <div class="flex flex-wrap gap-1 items-center text-sm" style="color: #cbd5e1;">
+            <span>Popular:</span>
+            <a href="jobs.html?jobType=Internship" class="badge" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.2);">Internships</a>
+            <a href="jobs.html?category=Software+Engineering" class="badge" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.2);">Software Engineering</a>
+            <a href="jobs.html?jobType=Remote" class="badge" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.2);">Remote</a>
+            <a href="jobs.html?category=Data+Science" class="badge" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.2);">Data Science</a>
+          </div>
+        </div>
+
+        <div class="hero-stats" aria-label="Live Platform Statistics">
+          <div class="hero-stat-card">
+            <div class="hero-stat-value" id="stat-open-jobs">—</div>
+            <div class="hero-stat-label">Open Opportunities</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-value" id="stat-companies">—</div>
+            <div class="hero-stat-label">Hiring Companies</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-value" id="stat-students">—</div>
+            <div class="hero-stat-label">Registered Students</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-value" id="stat-applications">—</div>
+            <div class="hero-stat-label">Applications Sent</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Explore by Category</h2>
+            <p>Browse opportunities tailored to your skills, coursework, and career goals.</p>
+          </div>
+          <a href="jobs.html" class="btn btn-outline">View All Jobs →</a>
+        </div>
+        <div class="grid-4" id="categories-grid"></div>
+      </div>
+    </section>
+
+    <!-- Latest Opportunities -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Latest Opportunities</h2>
+            <p>Freshly posted internships and full-time openings directly from recruiters.</p>
+          </div>
+          <a href="jobs.html" class="btn btn-primary btn-sm">Browse All</a>
+        </div>
+        <div id="latest-jobs-grid" class="grid-3">
+          <div class="loading-box" style="grid-column: 1 / -1;">
+            <div class="spinner"></div>
+            Loading latest opportunities...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>How CareerConnect Works</h2>
+            <p>A streamlined, transparent workflow designed for both candidates and recruiters.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="feature-card">
+            <div class="feature-num">01</div>
+            <h3>Build Your Profile</h3>
+            <p class="text-sm text-muted mt-1">
+              Create your student or recruiter account, add education, skills, experience, and upload a validated PDF resume.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-num">02</div>
+            <h3>Discover &amp; Apply</h3>
+            <p class="text-sm text-muted mt-1">
+              Search opportunities by title, company, location, or category and apply in one click with a tailored cover letter.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-num">03</div>
+            <h3>Track &amp; Get Hired</h3>
+            <p class="text-sm text-muted mt-1">
+              Monitor real-time status updates from Applied to Under Review and Selected directly from your dashboard.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Ready to take the next step?</h2>
+            <p>Whether you are searching for your first internship or hiring your next standout engineer, CareerConnect gets you there faster.</p>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            <a href="register.html?role=student" class="btn btn-lg" style="background:#fff;color:#0f1f3d;">Join as Student</a>
+            <a href="register.html?role=recruiter" class="btn btn-lg" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.35);">Post Opportunities</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>

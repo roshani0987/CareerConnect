@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recruiter Dashboard – CareerConnect</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div class="sidebar-profile">
+        <div class="name" id="sidebar-name">Recruiter</div>
+        <div class="role-label">Recruiter Portal</div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Recruiter Dashboard Navigation">
+        <button type="button" class="sidebar-link active" data-tab="overview">📊 Dashboard Overview</button>
+        <button type="button" class="sidebar-link" data-tab="create-job">➕ Create Opportunity</button>
+        <button type="button" class="sidebar-link" data-tab="manage-jobs">💼 Manage Listings</button>
+        <button type="button" class="sidebar-link" data-tab="applicants">👥 View Applicants</button>
+        <button type="button" class="sidebar-link" data-tab="profile">🏢 Company Profile</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-link" id="sidebar-logout">🚪 Log Out</button>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <!-- OVERVIEW -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="dashboard-header">
+          <div>
+            <h1>Recruiter Workspace</h1>
+            <p>Publish jobs &amp; internships, review applicants, and update hiring decisions.</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-goto="create-job">+ Post New Opportunity</button>
+        </div>
+
+        <div class="grid-4 mb-3">
+          <div class="stat-card accent-navy">
+            <div class="stat-card-label">Total Listings</div>
+            <div class="stat-card-value" id="stat-jobs">0</div>
+            <div class="stat-card-sub" id="stat-jobs-sub">0 open listings</div>
+          </div>
+          <div class="stat-card accent-blue">
+            <div class="stat-card-label">Total Applicants</div>
+            <div class="stat-card-value" id="stat-applicants">0</div>
+            <div class="stat-card-sub">Across all your listings</div>
+          </div>
+          <div class="stat-card accent-amber">
+            <div class="stat-card-label">Under Review</div>
+            <div class="stat-card-value" id="stat-review">0</div>
+            <div class="stat-card-sub">Pending final decision</div>
+          </div>
+          <div class="stat-card accent-green">
+            <div class="stat-card-label">Selected</div>
+            <div class="stat-card-value" id="stat-selected">0</div>
+            <div class="stat-card-sub">Candidates selected</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Recent Applicants</h2>
+            <button type="button" class="btn btn-ghost btn-sm" data-goto="applicants">View All Applicants →</button>
+          </div>
+          <div id="recent-applicants-container">
+            <div class="loading-box"><div class="spinner"></div>Loading...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CREATE / EDIT JOB -->
+      <section class="tab-panel" id="tab-create-job">
+        <div class="dashboard-header">
+          <div>
+            <h1 id="job-form-heading">Create Job or Internship Listing</h1>
+            <p>Provide clear details so qualified students can discover and apply to your role.</p>
+          </div>
+          <button type="button" id="cancel-edit-btn" class="btn btn-outline" style="display: none;">Cancel Editing</button>
+        </div>
+
+        <div class="card">
+          <div id="job-form-alert" class="alert alert-error" style="display: none;"></div>
+          <form id="job-form">
+            <input type="hidden" id="editing-job-id" value="" />
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="job-title">Job Title *</label>
+                <input type="text" id="job-title" class="form-control" placeholder="e.g., Backend Engineering Intern" required maxlength="120" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="job-company">Company Name *</label>
+                <input type="text" id="job-company" class="form-control" placeholder="e.g., NovaTech Systems" required maxlength="120" />
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label" for="job-category">Category *</label>
+                <select id="job-category" class="form-control" required></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="job-type">Job Type *</label>
+                <select id="job-type" class="form-control" required></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="job-location">Location *</label>
+                <input type="text" id="job-location" class="form-control" placeholder="e.g., Bengaluru, India / Remote" required maxlength="120" />
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label" for="job-salary">Salary or Stipend *</label>
+                <input type="text" id="job-salary" class="form-control" placeholder="e.g., INR 30,000 / month" required maxlength="100" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="job-experience">Experience *</label>
+                <input type="text" id="job-experience" class="form-control" placeholder="e.g., Fresher / 0-1 year" maxlength="100" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="job-deadline">Application Deadline *</label>
+                <input type="date" id="job-deadline" class="form-control" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="job-skills">Required Skills (comma-separated)</label>
+                <input type="text" id="job-skills" class="form-control" placeholder="Node.js, Express, MongoDB, Git" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="job-status">Listing Status</label>
+                <select id="job-status" class="form-control">
+                  <option value="open">Open (Accepting Applications)</option>
+                  <option value="closed">Closed</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="job-description">Job Description *</label>
+              <textarea id="job-description" class="form-control" style="min-height: 160px;" placeholder="Describe responsibilities, qualifications, learning opportunities, and perks..." required minlength="20" maxlength="5000"></textarea>
+            </div>
+
+            <div class="flex gap-1">
+              <button type="submit" id="job-submit-btn" class="btn btn-primary btn-lg">Publish Listing</button>
+              <button type="button" id="job-reset-btn" class="btn btn-outline">Reset Form</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- MANAGE JOBS -->
+      <section class="tab-panel" id="tab-manage-jobs">
+        <div class="dashboard-header">
+          <div>
+            <h1>Manage My Listings</h1>
+            <p>Edit, close, delete, or view applicants for the roles you have published.</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-goto="create-job">+ Create Listing</button>
+        </div>
+
+        <div class="card">
+          <div id="manage-jobs-container">
+            <div class="loading-box"><div class="spinner"></div>Loading listings...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW APPLICANTS -->
+      <section class="tab-panel" id="tab-applicants">
+        <div class="dashboard-header">
+          <div>
+            <h1>Applicants</h1>
+            <p>Filter candidates by listing or status, inspect resumes, and update statuses.</p>
+          </div>
+          <div class="flex gap-1 flex-wrap">
+            <select id="filter-applicant-job" class="form-control" style="min-width: 220px;">
+              <option value="">All My Listings</option>
+            </select>
+            <select id="filter-applicant-status" class="form-control" style="min-width: 170px;">
+              <option value="">All Statuses</option>
+              <option value="Applied">Applied</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Selected">Selected</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="applicants-container">
+            <div class="loading-box"><div class="spinner"></div>Loading applicants...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RECRUITER PROFILE -->
+      <section class="tab-panel" id="tab-profile">
+        <div class="dashboard-header">
+          <div>
+            <h1>Recruiter &amp; Company Profile</h1>
+            <p>This information appears on your published job and internship listings.</p>
+          </div>
+        </div>
+
+        <form id="recruiter-profile-form" class="card">
+          <h2 class="card-title mb-2">Recruiter Details</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="rec-name">Full Name</label>
+              <input type="text" id="rec-name" class="form-control" required maxlength="80" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rec-designation">Designation</label>
+              <input type="text" id="rec-designation" class="form-control" placeholder="e.g., Senior Technical Recruiter" />
+            </div>
+          </div>
+          <div class="form-row-3">
+            <div class="form-group">
+              <label class="form-label" for="rec-phone">Phone</label>
+              <input type="text" id="rec-phone" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rec-location">Location</label>
+              <input type="text" id="rec-location" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rec-linkedin">LinkedIn URL</label>
+              <input type="text" id="rec-linkedin" class="form-control" placeholder="https://linkedin.com/in/..." />
+            </div>
+          </div>
+
+          <h2 class="card-title mt-3 mb-2">Company Information</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="comp-name">Company Name</label>
+              <input type="text" id="comp-name" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="comp-website">Company Website</label>
+              <input type="text" id="comp-website" class="form-control" placeholder="https://company.com" />
+            </div>
+          </div>
+          <div class="form-row-3">
+            <div class="form-group">
+              <label class="form-label" for="comp-industry">Industry</label>
+              <input type="text" id="comp-industry" class="form-control" placeholder="e.g., SaaS / Fintech" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="comp-size">Company Size</label>
+              <input type="text" id="comp-size" class="form-control" placeholder="e.g., 100-500 employees" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="comp-location">Headquarters</label>
+              <input type="text" id="comp-location" class="form-control" placeholder="e.g., Bengaluru, India" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="comp-description">About the Company</label>
+            <textarea id="comp-description" class="form-control" placeholder="Describe your company mission, products, and engineering culture..."></textarea>
+          </div>
+
+          <button type="submit" id="save-rec-profile-btn" class="btn btn-primary btn-lg">Save Company Profile</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Applicant Profile Modal -->
+  <div class="modal-backdrop" id="applicant-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="card-title">Applicant Profile</h2>
+        <button type="button" class="modal-close" id="close-applicant-modal" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body" id="applicant-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/recruiter-dashboard.js"></script>
+</body>
+</html>

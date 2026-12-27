@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account – CareerConnect</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <main class="main-content auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-side">
+        <div>
+          <span class="hero-eyebrow">Get Started Free</span>
+          <h2>Create your CareerConnect account</h2>
+          <p>Join students launching their careers and recruiters hiring top campus talent.</p>
+          <ul class="auth-bullets">
+            <li>Students: Upload PDF resume &amp; track every application</li>
+            <li>Recruiters: Publish jobs &amp; review qualified applicants</li>
+            <li>Strict role-based access control &amp; data security</li>
+          </ul>
+        </div>
+        <div class="text-sm" style="color:#bfdbfe;">
+          Already have an account? <a href="login.html" style="color:#fff;font-weight:700;text-decoration:underline;">Sign in here</a>
+        </div>
+      </div>
+
+      <div class="auth-form-panel">
+        <h1>Create Account</h1>
+        <p class="subtitle">Choose your role and fill in your details below.</p>
+
+        <div id="register-alert" class="alert alert-error" style="display: none;"></div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <span class="form-label">I am registering as a</span>
+            <div class="role-selector" id="role-selector">
+              <label class="role-option selected" data-role="student">
+                <input type="radio" name="role" value="student" checked />
+                <strong>Student</strong>
+                <span>Find &amp; apply to jobs and internships</span>
+              </label>
+              <label class="role-option" data-role="recruiter">
+                <input type="radio" name="role" value="recruiter" />
+                <strong>Recruiter</strong>
+                <span>Post listings &amp; manage applicants</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="name">Full Name</label>
+            <input type="text" id="name" class="form-control" placeholder="e.g., Roshani Singh" required minlength="2" maxlength="80" />
+          </div>
+
+          <div class="form-group" id="company-field" style="display: none;">
+            <label class="form-label" for="companyName">Company Name</label>
+            <input type="text" id="companyName" class="form-control" placeholder="e.g., NovaTech Systems" maxlength="120" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input type="email" id="email" class="form-control" placeholder="you@example.com" required autocomplete="email" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="password">Password</label>
+              <input type="password" id="password" class="form-control" placeholder="Min 8 chars, letters + number" required autocomplete="new-password" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="confirmPassword">Confirm Password</label>
+              <input type="password" id="confirmPassword" class="form-control" placeholder="Re-enter password" required autocomplete="new-password" />
+            </div>
+          </div>
+
+          <p class="form-hint mb-2">Passwords must be at least 8 characters and include at least one letter and one number.</p>
+
+          <button type="submit" id="register-submit" class="btn btn-primary btn-lg btn-block">
+            Create Account
+          </button>
+        </form>
+
+        <div class="auth-footer-text">
+          Already registered? <a href="login.html">Log in</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

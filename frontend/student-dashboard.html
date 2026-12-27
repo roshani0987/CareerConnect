@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard – CareerConnect</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div class="sidebar-profile">
+        <div class="name" id="sidebar-name">Student</div>
+        <div class="role-label">Student Portal</div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Student Dashboard Navigation">
+        <button type="button" class="sidebar-link active" data-tab="overview">📊 Dashboard Overview</button>
+        <button type="button" class="sidebar-link" data-tab="profile">👤 Profile Overview</button>
+        <button type="button" class="sidebar-link" data-tab="edit-profile">✏️ Edit Profile &amp; Resume</button>
+        <button type="button" class="sidebar-link" data-tab="applications">📄 My Applications</button>
+        <a href="jobs.html" class="sidebar-link">🔍 Browse Jobs</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-link" id="sidebar-logout">🚪 Log Out</button>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <!-- OVERVIEW TAB -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="dashboard-header">
+          <div>
+            <h1>Welcome back, <span id="welcome-name">Student</span></h1>
+            <p>Track your job applications, manage your resume, and discover new internships.</p>
+          </div>
+          <a href="jobs.html" class="btn btn-primary">Explore Opportunities</a>
+        </div>
+
+        <div class="grid-4 mb-3">
+          <div class="stat-card accent-navy">
+            <div class="stat-card-label">Total Applied</div>
+            <div class="stat-card-value" id="stat-total">0</div>
+            <div class="stat-card-sub">All submitted applications</div>
+          </div>
+          <div class="stat-card accent-amber">
+            <div class="stat-card-label">Under Review</div>
+            <div class="stat-card-value" id="stat-review">0</div>
+            <div class="stat-card-sub">Being reviewed by recruiters</div>
+          </div>
+          <div class="stat-card accent-green">
+            <div class="stat-card-label">Selected</div>
+            <div class="stat-card-value" id="stat-selected">0</div>
+            <div class="stat-card-sub">Offers / shortlisted</div>
+          </div>
+          <div class="stat-card accent-red">
+            <div class="stat-card-label">Rejected</div>
+            <div class="stat-card-value" id="stat-rejected">0</div>
+            <div class="stat-card-sub">Closed applications</div>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="flex items-center justify-between flex-wrap gap-1 mb-1">
+            <div>
+              <h2 class="card-title">Profile Completion</h2>
+              <p class="text-sm text-muted">Complete your profile and upload a PDF resume to stand out to recruiters.</p>
+            </div>
+            <strong id="completion-pct" style="color: var(--blue-600); font-size: 1.15rem;">0%</strong>
+          </div>
+          <div class="progress-track mt-1">
+            <div class="progress-fill" id="completion-bar" style="width: 0%;"></div>
+          </div>
+          <div class="mt-2">
+            <button type="button" class="btn btn-outline btn-sm" data-goto="edit-profile">Update Profile &amp; Resume</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Recent Applications</h2>
+            <button type="button" class="btn btn-ghost btn-sm" data-goto="applications">View All →</button>
+          </div>
+          <div id="recent-apps-container">
+            <div class="loading-box"><div class="spinner"></div>Loading...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE OVERVIEW TAB -->
+      <section class="tab-panel" id="tab-profile">
+        <div class="dashboard-header">
+          <div>
+            <h1>My Profile</h1>
+            <p>How recruiters see your academic background, skills, and experience.</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-goto="edit-profile">Edit Profile</button>
+        </div>
+
+        <div id="profile-overview-container">
+          <div class="loading-box"><div class="spinner"></div>Loading profile...</div>
+        </div>
+      </section>
+
+      <!-- EDIT PROFILE TAB -->
+      <section class="tab-panel" id="tab-edit-profile">
+        <div class="dashboard-header">
+          <div>
+            <h1>Edit Profile &amp; Resume</h1>
+            <p>Keep your information, skills, education, experience, and resume PDF up to date.</p>
+          </div>
+        </div>
+
+        <!-- Resume Upload Card -->
+        <div class="card mb-3">
+          <div class="card-header">
+            <h2 class="card-title">Resume (PDF)</h2>
+            <div id="resume-current-actions"></div>
+          </div>
+          <div id="resume-status-box" class="mb-2 text-sm text-muted">No resume uploaded yet.</div>
+          <form id="resume-upload-form" class="upload-box">
+            <p class="fw-bold mb-1">Upload a new resume (PDF only, max 5 MB)</p>
+            <input type="file" id="resume-file-input" accept=".pdf,application/pdf" class="form-control" style="max-width: 380px; margin: 10px auto;" required />
+            <button type="submit" id="resume-upload-btn" class="btn btn-primary btn-sm mt-1">Upload Resume PDF</button>
+          </form>
+        </div>
+
+        <form id="student-profile-form">
+          <!-- Personal Info -->
+          <div class="card mb-3">
+            <h2 class="card-title mb-2">Personal Information</h2>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="prof-name">Full Name</label>
+                <input type="text" id="prof-name" class="form-control" required maxlength="80" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-headline">Headline</label>
+                <input type="text" id="prof-headline" class="form-control" placeholder="e.g., B.Tech CSE Student | Node.js Developer" maxlength="140" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="prof-phone">Phone Number</label>
+                <input type="text" id="prof-phone" class="form-control" placeholder="+91 9876543210" maxlength="25" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-location">Location</label>
+                <input type="text" id="prof-location" class="form-control" placeholder="e.g., Noida, India" maxlength="120" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof-bio">Professional Summary</label>
+              <textarea id="prof-bio" class="form-control" maxlength="1500" placeholder="Share a short summary of your background, goals, and key projects..."></textarea>
+            </div>
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label" for="prof-github">GitHub URL</label>
+                <input type="text" id="prof-github" class="form-control" placeholder="https://github.com/username" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-linkedin">LinkedIn URL</label>
+                <input type="text" id="prof-linkedin" class="form-control" placeholder="https://linkedin.com/in/username" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-website">Portfolio / Website</label>
+                <input type="text" id="prof-website" class="form-control" placeholder="https://yourportfolio.dev" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="card mb-3">
+            <h2 class="card-title mb-1">Technical Skills</h2>
+            <p class="text-sm text-muted mb-2">Add skills one by one (e.g., JavaScript, Node.js, MongoDB, SQL).</p>
+            <div class="flex gap-1 mb-2">
+              <input type="text" id="skill-input" class="form-control" placeholder="Type a skill and press Add" style="max-width: 340px;" />
+              <button type="button" id="add-skill-btn" class="btn btn-navy">Add Skill</button>
+            </div>
+            <div class="skill-tags" id="skills-editor-list"></div>
+          </div>
+
+          <!-- Education -->
+          <div class="card mb-3">
+            <div class="card-header">
+              <h2 class="card-title">Education</h2>
+              <button type="button" id="toggle-edu-form-btn" class="btn btn-outline btn-sm">+ Add Education</button>
+            </div>
+            <div id="edu-list-editor"></div>
+            <div id="edu-add-box" style="display: none; background: var(--bg-page); padding: 16px; border-radius: 12px; border: 1px solid var(--border);">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="edu-institution">Institution *</label>
+                  <input type="text" id="edu-institution" class="form-control" placeholder="University / College name" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="edu-degree">Degree *</label>
+                  <input type="text" id="edu-degree" class="form-control" placeholder="e.g., B.Tech" />
+                </div>
+              </div>
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label class="form-label" for="edu-field">Field of Study</label>
+                  <input type="text" id="edu-field" class="form-control" placeholder="e.g., Computer Science" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="edu-start">Start Year</label>
+                  <input type="text" id="edu-start" class="form-control" placeholder="2023" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="edu-end">End Year</label>
+                  <input type="text" id="edu-end" class="form-control" placeholder="2027" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="edu-grade">Grade / CGPA</label>
+                  <input type="text" id="edu-grade" class="form-control" placeholder="e.g., 8.8 CGPA" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="edu-desc">Highlights (Optional)</label>
+                  <input type="text" id="edu-desc" class="form-control" placeholder="Relevant coursework or achievements" />
+                </div>
+              </div>
+              <div class="flex gap-1">
+                <button type="button" id="add-edu-confirm-btn" class="btn btn-primary btn-sm">Add to List</button>
+                <button type="button" id="add-edu-cancel-btn" class="btn btn-ghost btn-sm">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience -->
+          <div class="card mb-3">
+            <div class="card-header">
+              <h2 class="card-title">Experience &amp; Internships</h2>
+              <button type="button" id="toggle-exp-form-btn" class="btn btn-outline btn-sm">+ Add Experience</button>
+            </div>
+            <div id="exp-list-editor"></div>
+            <div id="exp-add-box" style="display: none; background: var(--bg-page); padding: 16px; border-radius: 12px; border: 1px solid var(--border);">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="exp-title">Role / Title *</label>
+                  <input type="text" id="exp-title" class="form-control" placeholder="e.g., Backend Developer Intern" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="exp-company">Company / Organization *</label>
+                  <input type="text" id="exp-company" class="form-control" placeholder="Company name" />
+                </div>
+              </div>
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label class="form-label" for="exp-location">Location</label>
+                  <input type="text" id="exp-location" class="form-control" placeholder="Remote / City" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="exp-start">Start Date</label>
+                  <input type="text" id="exp-start" class="form-control" placeholder="e.g., May 2026" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="exp-end">End Date</label>
+                  <input type="text" id="exp-end" class="form-control" placeholder="e.g., Aug 2026 or Present" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="exp-desc">Key Contributions</label>
+                <textarea id="exp-desc" class="form-control" placeholder="Describe what you built or achieved..."></textarea>
+              </div>
+              <div class="flex gap-1">
+                <button type="button" id="add-exp-confirm-btn" class="btn btn-primary btn-sm">Add to List</button>
+                <button type="button" id="add-exp-cancel-btn" class="btn btn-ghost btn-sm">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center flex-wrap gap-2">
+            <span class="text-sm text-muted">Remember to save after adding skills, education, or experience.</span>
+            <button type="submit" id="save-profile-btn" class="btn btn-primary btn-lg">Save Profile Changes</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- APPLICATIONS TAB -->
+      <section class="tab-panel" id="tab-applications">
+        <div class="dashboard-header">
+          <div>
+            <h1>My Applications</h1>
+            <p>Monitor progress across every job and internship you have applied to.</p>
+          </div>
+          <select id="apps-status-filter" class="form-control" style="max-width: 210px;">
+            <option value="">All Statuses</option>
+            <option value="Applied">Applied</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Selected">Selected</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <div id="all-apps-container">
+            <div class="loading-box"><div class="spinner"></div>Loading applications...</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/student-dashboard.js"></script>
+</body>
+</html>
